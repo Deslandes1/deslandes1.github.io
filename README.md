@@ -2,7 +2,7 @@
 
 A digital hub by **GlobalInternet.py** showcasing custom software, AI-assisted studios, interactive educational tools, storefronts, and web utilities built for businesses, schools, and independent learners.
 
-- 🌐 **Primary Site:** https://deslandes1.github.io/
+- 🌐 **Primary Site (Google AdSense Configured):** https://deslandes1.github.io/
 - 🌐 **Jarvis Global Technology Web App:** https://deslandes1.github.io/jarvis_global_technology_website/
 - 📝 **Interactive 50-Question Course:** https://deslandes1.github.io/Jarvis-Global-Technology-Interactive-50-Question-Course/
 - 💻 **GitHub:** https://github.com/Deslandes1
@@ -29,6 +29,7 @@ A digital hub by **GlobalInternet.py** showcasing custom software, AI-assisted s
 
 ## Monetization & Site Configuration
 
+- **AdSense Site URL:** https://deslandes1.github.io/
 - **`ads.txt`:** Configured at the repository root (`https://deslandes1.github.io/ads.txt`) with publisher entry `google.com, pub-1238061430437782, DIRECT, f08c47fec0942fa0`.
 - **Google AdSense Status:** Verification and crawler `ads.txt` authorization in progress.
 
