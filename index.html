@@ -593,7 +593,7 @@
             </h1>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span id="total-catalog-count">35</span> Links Ready
+              <span id="total-catalog-count">36</span> Links Ready
             </span>
             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
               🕹️ NEXORA GAMES PC Store
@@ -1833,13 +1833,13 @@
           <input
             id="search-input"
             type="text"
-            placeholder="Search 35 games, Nexora Games, GTA VI, J.A.R.V.I.S Live Studio, portals & links..."
+            placeholder="Search 36 games, FreeCodeCamp, Nexora Games, GTA VI, J.A.R.V.I.S Live Studio, portals & links..."
             class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-400"
           />
         </div>
         <div class="flex items-center gap-2 text-xs text-slate-400">
           <span>Showing</span>
-          <strong id="visible-count" class="text-cyan-300">35</strong>
+          <strong id="visible-count" class="text-cyan-300">36</strong>
           <span>items</span>
         </div>
       </div>
@@ -2373,6 +2373,7 @@
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Category</label>
           <select id="custom-category" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:border-cyan-400 focus:outline-none">
+            <option value="Learning / Coding">Learning / Coding</option>
             <option value="Nexora PC Store">Nexora PC Store</option>
             <option value="Video Call Studio">Video Call Studio</option>
             <option value="3D Shooter">3D Shooter</option>
@@ -2409,7 +2410,7 @@
         <li>Open <strong class="text-white">Settings → Pages</strong>, set <strong class="text-white">Deploy from a branch</strong> to <code class="text-cyan-300">main</code> / <code class="text-cyan-300">/(root)</code>, and save.</li>
       </ol>
       <div class="bg-slate-900/90 rounded-xl p-3 border border-slate-800 text-xs font-mono text-emerald-300 overflow-x-auto">
-        git init &amp;&amp; git add index.html &amp;&amp; git commit -m "Groq Multi-Model Failover + Live Date + Hands-Free Jarvis Humanoid Robot & Agentic AI" &amp;&amp; git branch -M main &amp;&amp; git push -u origin main
+        git init &amp;&amp; git add index.html &amp;&amp; git commit -m "Groq Multi-Model Failover + Live Date + Hands-Free Jarvis Humanoid Robot & Agentic AI + FreeCodeCamp" &amp;&amp; git branch -M main &amp;&amp; git push -u origin main
       </div>
       <div class="flex justify-end">
         <button id="done-github-modal" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 hover:bg-cyan-400 cursor-pointer">Got It</button>
@@ -2649,7 +2650,8 @@ Keep spoken replies concise, clear, and natural for text-to-speech. Never reveal
         'instagram.com',
         'linkedin.com',
         'google.com',
-        'mail.google.com'
+        'mail.google.com',
+        'freecodecamp.org'
       ];
 
       const SOCIAL_SHORTCUTS = [
@@ -2726,6 +2728,14 @@ Keep spoken replies concise, clear, and natural for text-to-speech. Never reveal
       ];
 
       const INITIAL_GAMES = [
+        {
+          id: 'freecodecamp-python-workshop',
+          title: 'FreeCodeCamp — Python Photo Gallery Workshop',
+          category: 'Learning / Coding',
+          url: 'https://www.freecodecamp.org/learn/python-programming-fundamentals/workshop-python-photo-gallery',
+          badge: 'FreeCodeCamp Bootcamp',
+          desc: 'Interactive FreeCodeCamp Python Programming Fundamentals workshop — opened in Simulated In-App Cover mode.'
+        },
         {
           id: 'nexora-games-pc-store',
           title: '"N" NEXORA GAMES · DIGITAL PC GAME STORE · GTA VI',
@@ -4181,6 +4191,7 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
       });
 
       let favorites = safeReadJson(STORAGE_FAVS, [
+        'freecodecamp-python-workshop',
         'nexora-games-pc-store',
         'jarvis-live-studio',
         'rats-of-the-manor',
@@ -4193,7 +4204,7 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
       let activeCategory = 'All';
       let favoritesOnly = false;
       let searchQuery = '';
-      let currentGame = INITIAL_GAMES[2];
+      let currentGame = INITIAL_GAMES[3];
       let simulatedTargetGame = null;
       let isSimulatedCoverActive = false;
       let stageWatchdogTimer = null;
@@ -4216,6 +4227,7 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
 
       const CATEGORIES = [
         'All',
+        'Learning / Coding',
         'Nexora PC Store',
         'Video Call Studio',
         'Social & Search',
@@ -4259,316 +4271,86 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
       const agenticStatusPill = document.getElementById('agentic-status-pill');
 
       // Simulated Cover Elements
-      const simOverlay = document.getElementById('simulated-cover-overlay');
-      const simTitle = document.getElementById('sim-cover-title');
-      const simCategory = document.getElementById('sim-cover-category');
-      const simBadge = document.getElementById('sim-cover-badge');
-      const simDesc = document.getElementById('sim-cover-desc');
-      const simUrlLink = document.getElementById('sim-cover-url-link');
-      const simDirectOpen = document.getElementById('sim-cover-direct-open');
+      const simulatedCoverOverlay = document.getElementById('simulated-cover-overlay');
+      const simCoverTitle = document.getElementById('sim-cover-title');
+      const simCoverCategory = document.getElementById('sim-cover-category');
+      const simCoverBadge = document.getElementById('sim-cover-badge');
+      const simCoverDesc = document.getElementById('sim-cover-desc');
+      const simCoverUrlLink = document.getElementById('sim-cover-url-link');
+      const simCoverDirectOpen = document.getElementById('sim-cover-direct-open');
 
-      // NVIDIA Elements
+      // Modals
+      const customModal = document.getElementById('custom-game-modal');
+      const githubModal = document.getElementById('github-modal');
+      const donationModal = document.getElementById('donation-modal');
+      const ownerChatModal = document.getElementById('owner-chat-modal');
+
+      // NVIDIA Overlay Elements
       const nvidiaDrawer = document.getElementById('nvidia-drawer');
       const perfOverlay = document.getElementById('perf-overlay');
       const customHudDrawer = document.getElementById('custom-hud-drawer');
       const fpsSparkline = document.getElementById('fps-sparkline');
 
-      let toastTimer = null;
-      function showToast(message) {
-        toastEl.textContent = message;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
         toastEl.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastEl.classList.add('hidden');
-        }, 3000);
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.add('hidden'), 3200);
       }
 
-      // ============ ONLINE SERVICES STOREFRONT & BUY FLOW ============
+      // ============ ONLINE SERVICES STOREFRONT ============
       function renderOnlineServicesStore() {
         if (!onlineServicesGrid) return;
         onlineServicesGrid.innerHTML = '';
         ONLINE_SERVICES.forEach((srv) => {
           const card = document.createElement('article');
-          card.className = 'bg-slate-950/90 border border-amber-300/25 hover:border-amber-300/60 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 transition';
+          card.className = 'bg-slate-950/90 border border-amber-300/25 hover:border-amber-300/60 rounded-2xl p-4 flex flex-col justify-between gap-3 transition';
           card.innerHTML = `
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-300/15 text-amber-200 border border-amber-300/30">${escapeHtml(srv.badge)}</span>
-                <span class="font-mono text-xs font-extrabold text-emerald-300">${escapeHtml(srv.priceLabel)}</span>
+                <span class="text-xs font-extrabold font-mono text-emerald-300">${escapeHtml(srv.priceLabel)}</span>
               </div>
-              <h3 class="text-sm sm:text-base font-extrabold text-white leading-snug">${escapeHtml(srv.title)}</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(srv.desc)}</p>
+              <h3 class="text-sm font-extrabold text-white leading-snug">${escapeHtml(srv.title)}</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(srv.desc)}</p>
             </div>
             <button
               type="button"
               data-buy-service-id="${escapeHtml(srv.id)}"
-              class="buy-service-btn w-full px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-amber-300 to-emerald-400 hover:from-amber-200 hover:to-emerald-300 text-slate-950 transition shadow-md cursor-pointer"
+              class="btn-buy-service w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 to-emerald-400 hover:from-amber-200 hover:to-emerald-300 text-slate-950 font-extrabold text-xs transition cursor-pointer shadow-md shadow-amber-500/15"
             >
-              🛒 Buy Service (MonCash / Transfer)
+              🛒 Buy Service · Pay via MonCash / Transfer
             </button>
           `;
-          card.querySelector('.buy-service-btn').addEventListener('click', () => {
-            openDonationModalForService(srv);
+          card.querySelector('.btn-buy-service').addEventListener('click', () => {
+            openDonationOrBuyModal(srv);
           });
           onlineServicesGrid.appendChild(card);
         });
       }
 
-      // ============ INDEPENDENT AI PIPELINES (GROQ AUTO MODEL FAILOVER + LIVE DATE) ============
-      let cachedGroqModelList = null;
-      let activeGroqModelName = _jarvisBackstageConfig.fallbackModels[0];
-      let robotVoiceHistory = [];
-      let agenticChatHistory = [];
-      let isAgentBusy = false;
-
-      async function resolveGroqModelCandidates() {
-        const candidates = [..._jarvisBackstageConfig.fallbackModels];
-        if (!cachedGroqModelList) {
-          try {
-            const apiKey = _jarvisBackstageConfig.getGroqApiKey();
-            const res = await fetch(_jarvisBackstageConfig.modelsEndpoint, {
-              headers: { Authorization: `Bearer ${apiKey}` }
-            });
-            if (res.ok) {
-              const data = await res.json();
-              const ids = (data.data || [])
-                .map((m) => m.id)
-                .filter((id) =>
-                  typeof id === 'string' &&
-                  !/whisper|tts|playai|guard|distil-whisper|embedding|orpheus|safeguard/i.test(id)
-                );
-              if (ids.length) cachedGroqModelList = ids;
-            }
-          } catch (err) {
-            // Fall back to curated defaults
-          }
-        }
-        if (Array.isArray(cachedGroqModelList)) {
-          for (const id of cachedGroqModelList) {
-            if (!candidates.includes(id)) candidates.push(id);
-          }
-        }
-        return candidates;
-      }
-
-      async function queryGroqChat(systemPrompt, historySlice, userPrompt, maxTokens = 560) {
-        const apiKey = _jarvisBackstageConfig.getGroqApiKey();
-        const models = await resolveGroqModelCandidates();
-        let lastErr = null;
-        for (const model of models) {
-          try {
-            const response = await fetch(_jarvisBackstageConfig.endpoint, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${apiKey}`
-              },
-              body: JSON.stringify({
-                model,
-                messages: [
-                  { role: 'system', content: systemPrompt },
-                  ...historySlice,
-                  { role: 'user', content: userPrompt }
-                ],
-                temperature: 0.45,
-                max_tokens: maxTokens
-              })
-            });
-            if (response.ok) {
-              const data = await response.json();
-              const text = data.choices?.[0]?.message?.content?.trim();
-              if (text) {
-                activeGroqModelName = model;
-                if (agenticStatusPill) {
-                  agenticStatusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Groq Live · ${escapeHtml(model)}</span>`;
-                }
-                return text;
-              }
-            } else {
-              lastErr = new Error(`Model ${model} HTTP ${response.status}`);
-              if (response.status === 401 || response.status === 403) break;
-            }
-          } catch (err) {
-            lastErr = err;
-          }
-        }
-        throw lastErr || new Error('All Groq models unavailable');
-      }
-
-      function appendAgentMessage(role, text, metaLabel) {
-        const bubble = document.createElement('div');
-        bubble.className = role === 'user'
-          ? 'agent-msg-bubble max-w-[90%] sm:max-w-[78%] self-end rounded-2xl rounded-tr-sm bg-emerald-500/15 border border-emerald-400/35 px-4 py-3 text-xs sm:text-sm text-white leading-relaxed'
-          : 'agent-msg-bubble max-w-[92%] sm:max-w-[82%] self-start rounded-2xl rounded-tl-sm bg-cyan-500/10 border border-cyan-400/30 px-4 py-3 text-xs sm:text-sm text-slate-100 leading-relaxed';
-        const header = role === 'user'
-          ? `<div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mb-1">You${metaLabel ? ` · ${escapeHtml(metaLabel)}` : ''}</div>`
-          : `<div class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1">🤖 Jarvis Open Agentic AI${metaLabel ? ` · ${escapeHtml(metaLabel)}` : ''}</div>`;
-        bubble.innerHTML = header + formatReplyHtml(text);
-        agenticMessagesEl.appendChild(bubble);
-        agenticMessagesEl.scrollTop = agenticMessagesEl.scrollHeight;
-        return bubble;
-      }
-
-      function createTypingBubble(statusText) {
-        const bubble = document.createElement('div');
-        bubble.className = 'agent-msg-bubble max-w-[82%] self-start rounded-2xl rounded-tl-sm bg-slate-900 border border-cyan-500/25 px-4 py-3 text-xs text-cyan-300 flex items-center gap-2';
-        bubble.innerHTML = `<span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span><span>${escapeHtml(statusText || 'Jarvis is thinking...')}</span>`;
-        agenticMessagesEl.appendChild(bubble);
-        agenticMessagesEl.scrollTop = agenticMessagesEl.scrollHeight;
-        return bubble;
-      }
-
-      function getLocalKnowledgeFallback(query, langCode = 'en-US') {
-        const q = (query || '').toLowerCase();
-        const cfg = getLangConfig(langCode);
-        if (/(date|today|day is it|what day|time is it|current time|quel jour|quelle heure|fecha|hora|日期|几点)/i.test(q)) {
-          const dt = getCurrentDateTimeInfo();
-          return `Today is ${dt.localDate}. The current local time is ${dt.localTime} (${dt.timeZone}).`;
-        }
-        if (/(birthday|anniversaire|cumple|aniversário|生日)/i.test(q)) {
-          return 'Enter your friend\'s name and optional wish in the Happy Birthday Picture Maker inside the Jarvis Humanoid Robot studio, then click Create Birthday Picture to preview and download a custom PNG card.';
-        }
-        if (/(30\s*s|30-second|video ad|promo|publicit|anúncio|广告)/i.test(q)) {
-          return 'Use the 30s Business Ad Video Studio inside the Jarvis Humanoid Robot panel. Enter your business name and products/offer, then click Generate 30s Ad Video to record and download a 30-second WebM promo.';
-        }
-        if (/(upload|photo|picture|homework|devoir|image|foto|照片|作业)/i.test(q)) {
-          return 'Click Upload Photo / Media in the Jarvis Humanoid Robot studio to load any picture, portrait, or homework notebook. Ask Jarvis questions directly by voice or click Identify & Ask Jarvis.';
-        }
-        if (/(moncash|prisme|taptap|western|moneygram|unitransfer|buy|service|pay|donat)/i.test(q)) {
-          return `To buy online services or send a donation to ${OWNER_NAME} (GlobalInternet.py): use Prisme Transfer or TapTap Send to Digicel MonCash number ${OWNER_WHATSAPP_DISPLAY}, or use Western Union, MoneyGram, or Unitransfer and share the tracking number to ${OWNER_WHATSAPP_DISPLAY}.`;
-        }
-        if (/(nexora|gta|pc game|catalogue)/i.test(q)) {
-          return `"N" NEXORA GAMES / DIGITAL PC GAME STORE (including GTA VI) is at ${NEXORA_GAMES_URL}. Use the request form to contact ${OWNER_NAME} on WhatsApp (${OWNER_WHATSAPP_DISPLAY}) or email (${OWNER_EMAIL}).`;
-        }
-        if (/(gesner|owner|cv|background|contact|whatsapp|email)/i.test(q)) {
-          return `${OWNER_NAME} is Founder & Engineer-in-Chief at GlobalInternet.py (37 Python apps) and serves as Technology Coordinator, Accounting Assistant, Board Translator, English Instructor (Kindergarten–NS4), and School Report Secretary at Be Like Brit in Grand Goâve, Haiti. WhatsApp: ${OWNER_WHATSAPP_DISPLAY} · Email: ${OWNER_EMAIL}.`;
-        }
-        return cfg.topics.system;
-      }
-
-      async function runRobotStudioVoiceTurn(userMessage, targetLangCode) {
-        const cleanMsg = (userMessage || '').trim();
-        if (!cleanMsg) return;
-        const langCode = targetLangCode || (robotLangSelect ? robotLangSelect.value : 'en-US');
-        const cfg = getLangConfig(langCode);
-
-        const mediaNote = uploadedMediaContext
-          ? `\n\n[Uploaded Media: "${uploadedMediaContext.name}" (${uploadedMediaContext.type}, ${uploadedMediaContext.sizeKb} KB)${uploadedMediaContext.imageStats ? ` · Visual summary: ${uploadedMediaContext.imageStats}` : ''}]`
-          : '';
-        const promptForGroq = `${cleanMsg}${mediaNote}\n\n[Respond strictly in ${cfg.label} (${cfg.code}) for natural native voice output inside Jarvis Humanoid Robot Hands-Free Multilingual Studio.]`;
-
-        if (robotLiveHint) {
-          robotLiveHint.textContent = `Jarvis Robot thinking in ${cfg.label}...`;
-        }
-        trackAnalyticsEvent('robot_voice_query', { lang: cfg.code }, 'Jarvis Humanoid Robot Voice');
-
-        let replyText = '';
-        try {
-          replyText = await queryGroqChat(buildRobotSystemPrompt(), robotVoiceHistory.slice(-8), promptForGroq, 380);
-          robotVoiceHistory.push({ role: 'user', content: cleanMsg });
-          robotVoiceHistory.push({ role: 'assistant', content: replyText });
-        } catch (err) {
-          replyText = getLocalKnowledgeFallback(cleanMsg, langCode);
-        }
-
-        recordModuleLearning(robotLearnedFacts, STORAGE_ROBOT_LEARNING, cleanMsg, replyText, cfg.code);
-        if (robotSpeechInput) robotSpeechInput.value = replyText;
-        if (robotLiveHint) robotLiveHint.textContent = `Speaking in ${cfg.label} · say "Stop" to interrupt`;
-        speakRobotText(replyText, cfg.code);
-      }
-
-      async function runAgenticTextTurn(userMessage, langCodeOverride) {
-        const cleanMsg = (userMessage || '').trim();
-        if (!cleanMsg || isAgentBusy) return;
-        const activeLang = langCodeOverride || (robotLangSelect ? robotLangSelect.value : 'en-US');
-        const cfg = getLangConfig(activeLang);
-
-        isAgentBusy = true;
-        agenticSendBtn.disabled = true;
-        agenticSendBtn.textContent = 'Thinking...';
-        appendAgentMessage('user', cleanMsg, cfg.label);
-        const typingBubble = createTypingBubble(`Jarvis Open Agentic AI thinking (${cfg.label})...`);
-        trackAnalyticsEvent('jarvis_ai_asked', { query_len: cleanMsg.length, lang: cfg.code }, 'Jarvis Open Agentic AI');
-
-        let replyText = '';
-        let meta = `Groq · ${activeGroqModelName}`;
-        try {
-          const promptForGroq = `${cleanMsg}\n\n[Respond strictly in ${cfg.label} (${cfg.code}) inside Jarvis Open Agentic AI Assistant.]`;
-          replyText = await queryGroqChat(buildAgenticSystemPrompt(), agenticChatHistory.slice(-10), promptForGroq, 650);
-          meta = `Groq · ${activeGroqModelName} · ${cfg.label}`;
-          agenticChatHistory.push({ role: 'user', content: cleanMsg });
-          agenticChatHistory.push({ role: 'assistant', content: replyText });
-        } catch (err) {
-          replyText = getLocalKnowledgeFallback(cleanMsg, activeLang);
-          meta = `Local Knowledge · ${cfg.label}`;
-        } finally {
-          typingBubble.remove();
-          appendAgentMessage('assistant', replyText, meta);
-          recordModuleLearning(agenticLearnedFacts, STORAGE_AGENTIC_LEARNING, cleanMsg, replyText, cfg.code);
-          isAgentBusy = false;
-          agenticSendBtn.disabled = false;
-          agenticSendBtn.textContent = 'Send to Jarvis ➤';
-        }
-      }
-
-      agenticFormEl.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const text = agenticInputEl.value.trim();
-        if (!text) return;
-        agenticInputEl.value = '';
-        runAgenticTextTurn(text, robotLangSelect ? robotLangSelect.value : 'en-US');
-      });
-
-      document.querySelectorAll('.agent-starter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const q = btn.getAttribute('data-starter-q');
-          if (!q) return;
-          runAgenticTextTurn(q, robotLangSelect ? robotLangSelect.value : 'en-US');
-          document.getElementById('jarvis-agentic-chat').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        });
-      });
-
-      document.getElementById('btn-clear-agentic-chat').addEventListener('click', () => {
-        agenticChatHistory = [];
-        agenticMessagesEl.innerHTML = '';
-        appendAgentMessage(
-          'assistant',
-          'Started a fresh session for Jarvis Open Agentic AI Assistant (independent from the Humanoid Robot voice studio). Ask me anything—including today\'s date, Gesner Deslandes\'s CV, online services, or Nexora Games!',
-          'Session Reset'
-        );
-      });
-
-      // ============ COPY HELPER & GLOBAL COPY TRIGGERS ============
-      function copyTextWithToast(text, label) {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard
-            .writeText(text)
-            .then(() => showToast(`Copied ${label}`))
-            .catch(() => showToast(label));
+      function openDonationOrBuyModal(serviceObj = null) {
+        selectedServiceForCheckout = serviceObj;
+        const headingEl = document.getElementById('donation-modal-heading');
+        const bannerEl = document.getElementById('donation-modal-service-banner');
+        const nameEl = document.getElementById('donation-modal-service-name');
+        const rateEl = document.getElementById('donation-modal-service-rate');
+        if (serviceObj) {
+          if (headingEl) headingEl.textContent = `Buy Online Service · ${serviceObj.title}`;
+          if (bannerEl) bannerEl.classList.remove('hidden');
+          if (nameEl) nameEl.textContent = serviceObj.title;
+          if (rateEl) rateEl.textContent = serviceObj.priceLabel;
+          trackAnalyticsEvent('service_buy_opened', { service: serviceObj.title }, `Buy: ${serviceObj.title}`);
         } else {
-          showToast(label);
+          if (headingEl) headingEl.textContent = 'Donate to Gesner Deslandes';
+          if (bannerEl) bannerEl.classList.add('hidden');
+          trackAnalyticsEvent('donation_modal_opened', {}, 'Donation Modal');
         }
+        donationModal.classList.remove('hidden');
       }
 
-      document.querySelectorAll('.copy-trigger').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const val = btn.getAttribute('data-copy-value') || OWNER_WHATSAPP_DISPLAY;
-          const label = btn.getAttribute('data-copy-label') || val;
-          copyTextWithToast(val, label);
-        });
-      });
-
-      // ============ NVIDIA APP OVERLAY & TELEMETRY CONTROLLER ============
-      function applyAccentTheme(colorHex) {
-        nvState.accent = colorHex;
-        document.documentElement.style.setProperty('--nv-accent', colorHex);
-        document.getElementById('nv-logo-badge').style.backgroundColor = colorHex;
-        document.getElementById('btn-toggle-nvidia-app').style.backgroundColor = colorHex;
-        document.getElementById('btn-hero-nvidia').style.backgroundColor = colorHex;
-        document.getElementById('btn-stage-nvidia').style.backgroundColor = colorHex;
-        document.getElementById('picker-accent').value = colorHex;
-      }
-
+      // ============ NVIDIA APP, PERFORMANCE TELEMETRY & HUD CUSTOMIZER LOGIC ============
       function toggleNvidiaDrawer(force) {
         nvState.drawerOpen = typeof force === 'boolean' ? force : !nvState.drawerOpen;
         nvidiaDrawer.classList.toggle('open', nvState.drawerOpen);
@@ -4578,10 +4360,12 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
         nvState.perfVisible = typeof force === 'boolean' ? force : !nvState.perfVisible;
         perfOverlay.classList.toggle('hud-hidden', !nvState.perfVisible);
         const sw = document.getElementById('toggle-perf-switch');
-        sw.textContent = nvState.perfVisible ? 'VISIBLE' : 'HIDDEN';
-        sw.className = nvState.perfVisible
-          ? 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500 text-slate-950 cursor-pointer'
-          : 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-800 text-slate-400 cursor-pointer';
+        if (sw) {
+          sw.textContent = nvState.perfVisible ? 'VISIBLE' : 'HIDDEN';
+          sw.className = nvState.perfVisible
+            ? 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500 text-slate-950 cursor-pointer'
+            : 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-700 text-slate-300 cursor-pointer';
+        }
       }
 
       function toggleCustomHudDrawer(force) {
@@ -4589,21 +4373,21 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
         customHudDrawer.classList.toggle('open', nvState.customOpen);
       }
 
-      function applyRtxStageFilters() {
+      function applyRtxVisualFilters() {
         gameIframe.classList.toggle('rtx-vibrance-active', nvState.rtxVibrance);
         gameIframe.classList.toggle('rtx-hdr-active', nvState.rtxHdr);
-        const tags = [];
-        if (nvState.reflexBoost) tags.push('⚡ Reflex ON');
-        if (nvState.rtxVibrance) tags.push('Vibrance');
-        if (nvState.rtxHdr) tags.push('HDR');
-        stageRtxPill.textContent = tags.length ? tags.join(' · ') : 'RTX Standard';
+        const parts = [];
+        if (nvState.reflexBoost) parts.push('⚡ Reflex ON');
+        if (nvState.rtxVibrance) parts.push('Vibrance');
+        if (nvState.rtxHdr) parts.push('HDR');
+        stageRtxPill.textContent = parts.length ? parts.join(' · ') : 'Standard';
       }
 
-      function setHudPosition(pos) {
-        perfOverlay.style.top = '';
-        perfOverlay.style.bottom = '';
-        perfOverlay.style.left = '';
-        perfOverlay.style.right = '';
+      function applyHudPosition(pos) {
+        perfOverlay.style.top = 'auto';
+        perfOverlay.style.bottom = 'auto';
+        perfOverlay.style.left = 'auto';
+        perfOverlay.style.right = 'auto';
         if (pos === 'top-left') {
           perfOverlay.style.top = '88px';
           perfOverlay.style.left = '20px';
@@ -4619,200 +4403,437 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
         }
       }
 
-      function renderSparkline() {
-        fpsSparkline.innerHTML = '';
-        const maxVal = Math.max(180, nvState.fpsCap);
-        nvState.fpsHistory.forEach((fpsVal) => {
-          const bar = document.createElement('div');
-          const heightPct = Math.max(15, Math.min(100, Math.round((fpsVal / maxVal) * 100)));
-          bar.className = 'flex-1 rounded-t-sm transition-all duration-300';
-          bar.style.height = `${heightPct}%`;
-          bar.style.backgroundColor = fpsVal >= 100 ? nvState.accent : '#f59e0b';
-          bar.style.opacity = '0.88';
-          fpsSparkline.appendChild(bar);
-        });
+      function applyAccentColor(hex) {
+        nvState.accent = hex;
+        document.documentElement.style.setProperty('--nv-accent', hex);
+        const picker = document.getElementById('picker-accent');
+        if (picker) picker.value = hex;
       }
 
-      function updateTelemetryTick() {
-        const powerFactor = nvState.powerLimit / 100;
-        const clockBonus = nvState.clockOffset * 0.08;
-        const rawFps = Math.round(
-          Math.min(
-            nvState.fpsCap,
-            Math.max(48, (132 * powerFactor + clockBonus) + (Math.random() * 14 - 7))
-          )
-        );
+      function buildSparklineBars() {
+        if (!fpsSparkline) return;
+        fpsSparkline.innerHTML = '';
+        for (let i = 0; i < 20; i++) {
+          const bar = document.createElement('div');
+          bar.className = 'flex-1 rounded-t transition-all duration-300';
+          bar.style.backgroundColor = 'var(--nv-accent)';
+          bar.style.height = '65%';
+          fpsSparkline.appendChild(bar);
+        }
+      }
+
+      function tickNvidiaTelemetry() {
+        const cap = Number(nvState.fpsCap) || 165;
+        const boostFactor = nvState.powerLimit / 100 + nvState.clockOffset / 1000;
+        const rawFps = Math.round(Math.min(cap, Math.max(45, (118 * boostFactor) + (Math.random() * 24 - 12))));
         const frameTime = (1000 / rawFps).toFixed(1);
-        const gpuLoad = Math.round(Math.min(99, Math.max(36, 62 * powerFactor + (Math.random() * 8 - 4))));
-        const gpuTemp = Math.round(Math.min(89, Math.max(44, 56 + 10 * (powerFactor - 0.6) + (Math.random() * 3 - 1.5))));
-        const powerW = Math.round(215 * powerFactor + (Math.random() * 12 - 6));
-        const baseLatency = nvState.reflexBoost ? 6.8 : 16.5;
-        const latency = Math.max(3.8, baseLatency + (1000 / rawFps) * 0.14 + (Math.random() * 0.8 - 0.4)).toFixed(1);
+        const gpuLoad = Math.round(Math.min(99, Math.max(22, 58 * boostFactor + (Math.random() * 14 - 7))));
+        const gpuTemp = Math.round(Math.min(84, Math.max(44, 52 + (gpuLoad * 0.16) + (Math.random() * 2 - 1))));
+        const gpuPower = Math.round(110 + gpuLoad * 2.1 * (nvState.powerLimit / 100));
+        const vram = (3.8 + (gpuLoad / 100) * 2.6).toFixed(1);
+        const baseLat = nvState.reflexBoost ? 6.2 : 16.8;
+        const latency = Math.max(3.8, baseLat + (Math.random() * 2.6 - 1.1)).toFixed(1);
 
-        document.getElementById('perf-fps').textContent = `${rawFps} FPS`;
-        document.getElementById('perf-frametime').textContent = `${frameTime} ms`;
-        document.getElementById('perf-gpu').textContent = `${gpuLoad}%`;
-        document.getElementById('perf-temp').textContent = `${gpuTemp}°C`;
-        document.getElementById('perf-vram').textContent = `${(4.1 + (Math.random() * 0.3)).toFixed(1)} / 24 GB`;
-        document.getElementById('perf-latency').textContent = `${latency} ms`;
+        const setText = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
 
-        document.getElementById('header-fps').textContent = rawFps;
-        document.getElementById('header-latency').textContent = `${latency}ms`;
-        document.getElementById('drawer-gpu-load').textContent = `${gpuLoad}%`;
-        document.getElementById('drawer-gpu-temp').textContent = `${gpuTemp}°C`;
-        document.getElementById('drawer-gpu-power').textContent = `${powerW}W`;
+        setText('perf-fps', `${rawFps} FPS`);
+        setText('header-fps', `${rawFps}`);
+        setText('perf-frametime', `${frameTime} ms`);
+        setText('perf-gpu', `${gpuLoad}%`);
+        setText('drawer-gpu-load', `${gpuLoad}%`);
+        setText('perf-temp', `${gpuTemp}°C`);
+        setText('drawer-gpu-temp', `${gpuTemp}°C`);
+        setText('drawer-gpu-power', `${gpuPower}W`);
+        setText('perf-vram', `${vram} / 24 GB`);
+        setText('perf-latency', `${latency} ms`);
+        setText('header-latency', `${latency}ms`);
 
-        const latencyPct = Math.min(100, Math.round((parseFloat(latency) / 30) * 100));
-        document.getElementById('latency-bar').style.width = `${latencyPct}%`;
+        const latBar = document.getElementById('latency-bar');
+        if (latBar) {
+          latBar.style.width = `${Math.min(100, (Number(latency) / 30) * 100)}%`;
+        }
 
         nvState.fpsHistory.push(rawFps);
         if (nvState.fpsHistory.length > 20) nvState.fpsHistory.shift();
-        renderSparkline();
+        if (fpsSparkline) {
+          const bars = fpsSparkline.children;
+          const maxFps = Math.max(...nvState.fpsHistory, cap);
+          for (let i = 0; i < bars.length; i++) {
+            const pct = Math.max(12, Math.round((nvState.fpsHistory[i] / maxFps) * 100));
+            bars[i].style.height = `${pct}%`;
+            bars[i].style.opacity = i === bars.length - 1 ? '1' : '0.62';
+          }
+        }
       }
 
-      function allGames() {
+      // ============ JARVIS GROQ MULTI-MODEL FAILOVER ENGINE ============
+      let cachedGroqModelOrder = null;
+      let groqModelsFetchedAt = 0;
+      const agenticChatHistory = [];
+      const robotVoiceHistory = [];
+      let isAgentBusy = false;
+
+      async function getAvailableGroqModelCandidates(apiKey) {
+        const defaults = [..._jarvisBackstageConfig.fallbackModels];
+        if (cachedGroqModelOrder && Date.now() - groqModelsFetchedAt < 10 * 60 * 1000) {
+          return cachedGroqModelOrder;
+        }
+        try {
+          const res = await fetch(_jarvisBackstageConfig.modelsEndpoint, {
+            method: 'GET',
+            headers: {
+              Authorization: `Bearer ${apiKey}`
+            }
+          });
+          if (!res.ok) return defaults;
+          const data = await res.json();
+          const liveIds = (data?.data || [])
+            .map((m) => m?.id)
+            .filter((id) => typeof id === 'string' && !/whisper|tts|guard|playai|orpheus|embed/i.test(id));
+          if (!liveIds.length) return defaults;
+          const ordered = [];
+          defaults.forEach((pref) => {
+            if (liveIds.includes(pref) && !ordered.includes(pref)) ordered.push(pref);
+          });
+          liveIds.forEach((id) => {
+            if (!ordered.includes(id)) ordered.push(id);
+          });
+          cachedGroqModelOrder = ordered;
+          groqModelsFetchedAt = Date.now();
+          return ordered;
+        } catch (err) {
+          return defaults;
+        }
+      }
+
+      async function queryGroqChat(systemPrompt, historyArr, userText, maxTokens = 480) {
+        const apiKey = _jarvisBackstageConfig.getGroqApiKey();
+        if (!apiKey) {
+          throw new Error('Groq API key is missing in backstage configuration.');
+        }
+
+        const messages = [
+          { role: 'system', content: systemPrompt },
+          ...historyArr.slice(-8),
+          { role: 'user', content: userText }
+        ];
+
+        const candidates = await getAvailableGroqModelCandidates(apiKey);
+        let lastErrorMessage = 'No reachable Groq chat model responded.';
+
+        for (const modelId of candidates) {
+          try {
+            const response = await fetch(_jarvisBackstageConfig.endpoint, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${apiKey}`
+              },
+              body: JSON.stringify({
+                model: modelId,
+                messages,
+                temperature: 0.6,
+                max_tokens: maxTokens
+              })
+            });
+
+            if (response.ok) {
+              const data = await response.json();
+              const content = data?.choices?.[0]?.message?.content?.trim();
+              if (content) return content;
+              lastErrorMessage = `Model ${modelId} returned an empty response.`;
+              continue;
+            }
+
+            let errDetail = '';
+            try {
+              const errJson = await response.json();
+              errDetail = errJson?.error?.message || '';
+            } catch (e) {
+              errDetail = '';
+            }
+            lastErrorMessage = errDetail || `HTTP ${response.status} on ${modelId}`;
+
+            if (response.status === 401 || response.status === 403) {
+              throw new Error(lastErrorMessage);
+            }
+          } catch (err) {
+            lastErrorMessage = err?.message || lastErrorMessage;
+            if (/invalid api key|unauthorized|401|403/i.test(lastErrorMessage)) {
+              throw new Error(lastErrorMessage);
+            }
+          }
+        }
+
+        throw new Error(lastErrorMessage);
+      }
+
+      function appendAgentMessage(role, text, isThinking = false) {
+        const bubble = document.createElement('div');
+        bubble.className =
+          role === 'user'
+            ? 'agent-msg-bubble max-w-[88%] sm:max-w-[75%] self-end rounded-2xl rounded-tr-sm bg-emerald-500/20 border border-emerald-400/40 px-4 py-2.5 text-xs sm:text-sm text-white leading-relaxed'
+            : 'agent-msg-bubble max-w-[92%] sm:max-w-[82%] self-start rounded-2xl rounded-tl-sm bg-cyan-500/10 border border-cyan-400/30 px-4 py-3 text-xs sm:text-sm text-slate-100 leading-relaxed';
+        const header =
+          role === 'user'
+            ? '<div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mb-1">You</div>'
+            : '<div class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1">🤖 Jarvis Open Agentic AI</div>';
+        bubble.innerHTML = isThinking
+          ? `${header}<span class="inline-flex items-center gap-2 text-cyan-200"><span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>Thinking...</span>`
+          : `${header}<div>${formatReplyHtml(text)}</div>`;
+        agenticMessagesEl.appendChild(bubble);
+        agenticMessagesEl.scrollTop = agenticMessagesEl.scrollHeight;
+        return bubble;
+      }
+
+      async function runRobotStudioVoiceTurn(userText, langCode) {
+        const clean = (userText || '').trim();
+        if (!clean || isAgentBusy) return;
+        const selectedLang = langCode || (robotLangSelect ? robotLangSelect.value : 'en-US');
+        const cfg = getLangConfig(selectedLang);
+
+        isAgentBusy = true;
+        if (robotLiveHint) robotLiveHint.textContent = `Jarvis Humanoid Robot is thinking in ${cfg.label}...`;
+        trackAnalyticsEvent('robot_voice_question_asked', { length: clean.length, lang: selectedLang }, 'Humanoid Robot Voice');
+
+        const mediaPromptAddon = uploadedMediaContext
+          ? `\n\n[Attached Media: "${uploadedMediaContext.name}" (${uploadedMediaContext.type}, ${uploadedMediaContext.sizeKb} KB${uploadedMediaContext.imageStats ? ', ' + uploadedMediaContext.imageStats : ''}). Address the user's question about it directly.]`
+          : '';
+
+        const effectivePrompt = `${clean}${mediaPromptAddon}\n\n[Respond ENTIRELY in ${cfg.label} (${cfg.code}) for natural spoken humanoid robot output.]`;
+
+        try {
+          const reply = await queryGroqChat(buildRobotSystemPrompt(), robotVoiceHistory, effectivePrompt, 360);
+          robotVoiceHistory.push({ role: 'user', content: clean }, { role: 'assistant', content: reply });
+          if (robotVoiceHistory.length > 16) robotVoiceHistory.splice(0, 2);
+          recordModuleLearning(robotLearnedFacts, STORAGE_ROBOT_LEARNING, clean, reply, selectedLang);
+          if (robotSpeechInput) robotSpeechInput.value = reply;
+          if (robotLiveHint) robotLiveHint.textContent = `Speaking natively in ${cfg.label}... say "Stop" to interrupt.`;
+          speakRobotText(reply, selectedLang);
+        } catch (err) {
+          const fallbackMsg = `Jarvis Humanoid Robot could not reach the voice AI right now (${err?.message || 'connection error'}). Please check your connection and tap Mic again.`;
+          if (robotSpeechInput) robotSpeechInput.value = fallbackMsg;
+          if (robotLiveHint) robotLiveHint.textContent = 'Voice AI temporarily unavailable.';
+          showToast('Humanoid Robot AI request failed.');
+        } finally {
+          isAgentBusy = false;
+        }
+      }
+
+      async function sendToJarvisAgent(userText, options = {}) {
+        const clean = (userText || '').trim();
+        if (!clean || isAgentBusy) return;
+        const selectedLang = options.langCode || (robotLangSelect ? robotLangSelect.value : 'en-US');
+
+        isAgentBusy = true;
+        agenticSendBtn.disabled = true;
+        agenticSendBtn.textContent = 'Thinking...';
+        appendAgentMessage('user', clean);
+        agenticInputEl.value = '';
+        const thinkingBubble = appendAgentMessage('assistant', '', true);
+        trackAnalyticsEvent('jarvis_ai_asked', { length: clean.length, lang: selectedLang }, 'Jarvis Agentic AI');
+
+        try {
+          const reply = await queryGroqChat(buildAgenticSystemPrompt(), agenticChatHistory, clean, 520);
+          agenticChatHistory.push({ role: 'user', content: clean }, { role: 'assistant', content: reply });
+          if (agenticChatHistory.length > 16) agenticChatHistory.splice(0, 2);
+          recordModuleLearning(agenticLearnedFacts, STORAGE_AGENTIC_LEARNING, clean, reply, selectedLang);
+          thinkingBubble.innerHTML = `<div class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1">🤖 Jarvis Open Agentic AI</div><div>${formatReplyHtml(reply)}</div>`;
+          if (agenticStatusPill) {
+            agenticStatusPill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Groq Multi-Model Failover Active · Independent Agentic AI Live</span>';
+          }
+        } catch (err) {
+          const errMsg = `Jarvis Open Agentic AI could not complete the request (${err?.message || 'network or model error'}). Please try again in a moment.`;
+          thinkingBubble.innerHTML = `<div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 mb-1">🤖 Jarvis Open Agentic AI</div><div>${formatReplyHtml(errMsg)}</div>`;
+          if (agenticStatusPill) {
+            agenticStatusPill.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Reconnecting...</span>';
+          }
+        } finally {
+          isAgentBusy = false;
+          agenticSendBtn.disabled = false;
+          agenticSendBtn.textContent = 'Send to Jarvis ➤';
+          agenticMessagesEl.scrollTop = agenticMessagesEl.scrollHeight;
+        }
+      }
+
+      agenticFormEl.addEventListener('submit', (e) => {
+        e.preventDefault();
+        sendToJarvisAgent(agenticInputEl.value);
+      });
+
+      document.querySelectorAll('.agent-starter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-starter-q');
+          if (q) sendToJarvisAgent(q);
+        });
+      });
+
+      document.getElementById('btn-clear-agentic-chat').addEventListener('click', () => {
+        agenticChatHistory.length = 0;
+        agenticMessagesEl.innerHTML = `
+          <div class="agent-msg-bubble max-w-[90%] sm:max-w-[80%] self-start rounded-2xl rounded-tl-sm bg-cyan-500/10 border border-cyan-400/30 px-4 py-3 text-xs sm:text-sm text-slate-100 leading-relaxed">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1">
+              🤖 Jarvis Open Agentic AI
+            </div>
+            Conversation cleared! Ask me anything in English, French, Spanish, Portuguese, or Chinese—including today&apos;s date, Gesner Deslandes&apos;s CV, online services checkout, or Nexora Games.
+          </div>
+        `;
+        showToast('Started a fresh Jarvis AI chat');
+      });
+
+      // ============ COPY, RECIPIENT & SOCIAL HELPERS ============
+      function copyTextToClipboard(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(text)
+            .then(() => showToast(successMsg))
+            .catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Copy failed — please copy manually: ' + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      function copyFullDonationRecipientInfo() {
+        const info = [
+          `Recipient Name: ${OWNER_NAME}`,
+          `Role: Founder & Engineer-in-Chief, GlobalInternet.py | Technology Coordinator, Be Like Brit`,
+          `Contact Info / Digicel MonCash / Tracking Share Number: ${OWNER_WHATSAPP_DISPLAY}`,
+          `Email: ${OWNER_EMAIL}`,
+          `Location: ${OWNER_LOCATION}`,
+          selectedServiceForCheckout ? `Service Selected: ${selectedServiceForCheckout.title} (${selectedServiceForCheckout.priceLabel})` : '',
+          `Option 1: Prisme Transfer & TapTap Send directly to Digicel MonCash number ${OWNER_WHATSAPP_DISPLAY}`,
+          `Option 2: Western Union, MoneyGram, Unitransfer — after sending, share the tracking number to ${OWNER_WHATSAPP_DISPLAY}`
+        ].filter(Boolean).join('\n');
+        copyTextToClipboard(info, 'Copied full recipient & payment transfer details');
+      }
+
+      function getAllGames() {
         return [...INITIAL_GAMES, ...customGames];
       }
 
-      function saveState() {
+      function saveFavorites() {
         safeWriteJson(STORAGE_FAVS, favorites);
-        safeWriteJson(STORAGE_CUSTOM, customGames);
-      }
-
-      function updateCounts() {
-        totalCatalogCount.textContent = allGames().length;
         favCount.textContent = favorites.length;
       }
 
-      // ============ SIMULATED IN-APP BACKGROUND COVER LOGIC ============
-      function openExternalInSimulatedCover(game, openNewWindowNow = true) {
-        if (!game) return;
+      function toggleFavorite(id) {
+        if (favorites.includes(id)) {
+          favorites = favorites.filter((item) => item !== id);
+          showToast('Removed from Favorites');
+        } else {
+          favorites.push(id);
+          showToast('Saved to Favorites');
+        }
+        saveFavorites();
+        renderGrid();
+      }
+
+      function launchSimulatedBackgroundCover(game, openTabNow = true) {
         simulatedTargetGame = game;
         isSimulatedCoverActive = true;
-
-        if (game.id === 'jarvis-live-studio' || game.category === 'Video Call Studio') {
-          trackAnalyticsEvent('video_call_started', { room: studioRoomInput?.value || 'JARVIS-GLOBAL-ROOM', mode: 'external_cover' }, 'J.A.R.V.I.S Live Studio');
-        } else if (game.id === 'nexora-games-pc-store' || game.category === 'Nexora PC Store') {
-          trackAnalyticsEvent('nexora_store_opened', { mode: 'external_cover' }, 'Nexora Games Store');
-        } else {
-          trackAnalyticsEvent('game_launched', { title: game.title, mode: 'external_cover' }, game.title);
-        }
-
-        if (openNewWindowNow) {
+        simCoverTitle.textContent = game.title;
+        simCoverCategory.textContent = game.category || 'External App';
+        simCoverBadge.textContent = game.badge || 'Simulated In-App Mode';
+        simCoverDesc.textContent = game.desc || 'Opened in a dedicated browser tab while Jarvis stays active as your background cover.';
+        simCoverUrlLink.textContent = game.url;
+        simCoverUrlLink.href = game.url;
+        simCoverDirectOpen.href = game.url;
+        simulatedCoverOverlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        trackAnalyticsEvent('external_simulated_launch', { title: game.title, category: game.category }, game.title);
+        if (openTabNow) {
           window.open(game.url, '_blank', 'noopener,noreferrer');
+          showToast(`Opened "${game.title}" in new tab · Jarvis background cover active`);
         }
-
-        simTitle.textContent = game.title;
-        simCategory.textContent = game.category || 'Portal';
-        simBadge.textContent = game.badge || 'Simulated In-App Mode';
-        simDesc.textContent = `${game.title} is open in a dedicated external browser tab while Let's Play with Jarvis remains active as your background cover.`;
-        simUrlLink.textContent = game.url;
-        simUrlLink.href = game.url;
-        simDirectOpen.href = game.url;
-
-        simOverlay.classList.remove('hidden');
-        document.body.classList.add('overflow-hidden');
-        showToast(`${game.title} opened in Simulated Cover mode`);
       }
 
-      function returnToJarvisHub() {
+      function closeSimulatedBackgroundCover() {
         isSimulatedCoverActive = false;
-        simulatedTargetGame = null;
-        simOverlay.classList.add('hidden');
-        document.body.classList.remove('overflow-hidden');
-        showToast('Returned to Let\'s Play with Jarvis Hub');
+        simulatedCoverOverlay.classList.add('hidden');
+        document.body.style.overflow = '';
+        showToast('Returned to Jarvis Hub');
       }
 
-      function renderSocialQuickBar() {
+      function renderSocialQuickButtons() {
         socialQuickButtons.innerHTML = '';
-        SOCIAL_SHORTCUTS.forEach((shortcut) => {
+        SOCIAL_SHORTCUTS.forEach((item) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className =
-            'flex items-center justify-center sm:justify-start gap-2.5 px-3 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-400/60 text-white text-xs font-bold transition shadow-sm cursor-pointer';
-          btn.innerHTML = `
-            <span class="text-base leading-none shrink-0">${shortcut.icon}</span>
-            <span class="truncate">${shortcut.shortLabel}</span>
-          `;
-          btn.addEventListener('click', () => {
-            openExternalInSimulatedCover(shortcut, true);
-          });
+          btn.className = 'flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-400/50 text-xs font-bold text-slate-100 transition cursor-pointer';
+          btn.innerHTML = `<span class="text-sm leading-none">${item.icon}</span><span class="truncate">${escapeHtml(item.shortLabel)}</span>`;
+          btn.addEventListener('click', () => launchSimulatedBackgroundCover(item, true));
           socialQuickButtons.appendChild(btn);
         });
       }
 
-      function renderCategories() {
+      function renderCategoryPills() {
         categoryPills.innerHTML = '';
         CATEGORIES.forEach((cat) => {
-          const isActive = !favoritesOnly && activeCategory === cat;
           const btn = document.createElement('button');
+          const active = !favoritesOnly && activeCategory === cat;
           btn.type = 'button';
           btn.textContent = cat;
-          btn.className = isActive
-            ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 shadow-sm cursor-pointer transition'
-            : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/80 cursor-pointer transition';
+          btn.className = active
+            ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20 transition cursor-pointer'
+            : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-700/80 transition cursor-pointer';
           btn.addEventListener('click', () => {
             favoritesOnly = false;
             activeCategory = cat;
-            renderCategories();
-            renderGames();
+            renderCategoryPills();
+            renderGrid();
           });
           categoryPills.appendChild(btn);
         });
       }
 
-      function loadGameInStage(game, shouldScroll = true, shouldOpenSimFallback = false) {
-        if (!game) return;
+      function loadGameIntoStage(game, scrollToStage = true) {
         currentGame = game;
+        stageBadge.textContent = game.category;
         stageTitle.textContent = game.title;
         stageUrl.textContent = game.url;
-        stageBadge.textContent = game.category || 'Portal';
         stageExternalLink.href = game.url;
 
-        if (game.id === 'jarvis-live-studio' || game.category === 'Video Call Studio') {
-          trackAnalyticsEvent('video_call_started', { room: studioRoomInput?.value || 'JARVIS-GLOBAL-ROOM', mode: 'in_stage' }, 'J.A.R.V.I.S Live Studio');
-        } else if (game.id === 'nexora-games-pc-store' || game.category === 'Nexora PC Store') {
-          trackAnalyticsEvent('nexora_store_opened', { mode: 'in_stage' }, 'Nexora Games Store');
+        if (game.id === 'jarvis-live-studio') {
+          trackAnalyticsEvent('video_call_started', { room: studioRoomInput?.value || 'JARVIS-GLOBAL-ROOM' }, 'J.A.R.V.I.S Live Studio');
+        } else if (game.id === 'nexora-games-pc-store') {
+          trackAnalyticsEvent('nexora_store_opened', { url: game.url }, 'Nexora PC Store');
         } else {
-          trackAnalyticsEvent('game_launched', { title: game.title, mode: 'in_stage' }, game.title);
+          trackAnalyticsEvent('game_launched', { title: game.title, category: game.category }, game.title);
         }
 
         if (shouldUseSimulatedCover(game.url)) {
-          openExternalInSimulatedCover(game, true);
+          launchSimulatedBackgroundCover(game, true);
           return;
         }
 
         stageLoader.classList.remove('hidden');
         clearTimeout(stageWatchdogTimer);
-        gameIframe.src = game.url;
-        if (shouldScroll) {
-          document.getElementById('play-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        renderGames();
-        showToast(`Loading ${game.title}`);
         stageWatchdogTimer = setTimeout(() => {
           stageLoader.classList.add('hidden');
-          if (shouldOpenSimFallback) {
-            openExternalInSimulatedCover(game, false);
-          }
-        }, 4500);
-      }
+        }, 2800);
 
-      function launchLiveStudio(openMode = 'stage') {
-        const targetUrl = buildStudioUrlWithRoom(studioRoomInput.value);
-        const roomLabel = (studioRoomInput.value || '').trim() || 'JARVIS-GLOBAL-ROOM';
-        const studioSession = {
-          id: 'jarvis-live-studio',
-          title: `J.A.R.V.I.S LIVE STUDIO · Room: ${roomLabel}`,
-          category: 'Video Call Studio',
-          url: targetUrl,
-          badge: 'Live Video Call'
-        };
-        if (openMode === 'tab') {
-          openExternalInSimulatedCover(studioSession, true);
-        } else {
-          loadGameInStage(studioSession, true, false);
+        gameIframe.src = game.url;
+        if (scrollToStage) {
+          document.getElementById('play-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
+        showToast(`Jarvis loaded "${game.title}"`);
       }
 
       gameIframe.addEventListener('load', () => {
@@ -4820,33 +4841,24 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
         stageLoader.classList.add('hidden');
       });
 
-      function toggleFavorite(gameId) {
-        if (favorites.includes(gameId)) {
-          favorites = favorites.filter((id) => id !== gameId);
-        } else {
-          favorites.push(gameId);
-        }
-        saveState();
-        updateCounts();
-        renderGames();
-      }
-
       function getFilteredGames() {
         const q = searchQuery.trim().toLowerCase();
-        return allGames().filter((game) => {
-          if (favoritesOnly && !favorites.includes(game.id)) return false;
-          if (!favoritesOnly && activeCategory !== 'All' && game.category !== activeCategory) return false;
+        return getAllGames().filter((g) => {
+          if (favoritesOnly && !favorites.includes(g.id)) return false;
+          if (!favoritesOnly && activeCategory !== 'All' && g.category !== activeCategory) return false;
           if (!q) return true;
           return (
-            game.title.toLowerCase().includes(q) ||
-            (game.category || '').toLowerCase().includes(q) ||
-            (game.desc || '').toLowerCase().includes(q) ||
-            game.url.toLowerCase().includes(q)
+            g.title.toLowerCase().includes(q) ||
+            g.category.toLowerCase().includes(q) ||
+            (g.desc && g.desc.toLowerCase().includes(q)) ||
+            g.url.toLowerCase().includes(q)
           );
         });
       }
 
-      function renderGames() {
+      function renderGrid() {
+        const all = getAllGames();
+        totalCatalogCount.textContent = all.length;
         const list = getFilteredGames();
         visibleCount.textContent = list.length;
         gamesGrid.innerHTML = '';
@@ -4859,178 +4871,43 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
 
         list.forEach((game) => {
           const isFav = favorites.includes(game.id);
-          const isCurrent = currentGame && currentGame.id === game.id;
-          const isSimCover = shouldUseSimulatedCover(game.url);
-          const isStudio = game.id === 'jarvis-live-studio';
-          const isNexora = game.id === 'nexora-games-pc-store';
-
+          const isExternalCover = shouldUseSimulatedCover(game.url);
           const card = document.createElement('article');
-          card.className = `glass-panel rounded-2xl p-4 flex flex-col justify-between gap-3 transition hover:-translate-y-0.5 hover:border-cyan-400/50 ${
-            isNexora ? 'ring-2 ring-emerald-400/70' : isStudio ? 'ring-2 ring-sky-400/60' : isCurrent ? 'ring-2 ring-cyan-400/60' : ''
-          }`;
-
-          const hostLabel = (() => {
-            try {
-              return new URL(game.url).hostname.replace(/^www\./, '');
-            } catch (e) {
-              return 'web';
-            }
-          })();
-
+          card.className = 'glass-panel rounded-2xl p-4 flex flex-col justify-between gap-3 border border-slate-800 hover:border-cyan-400/50 transition group';
           card.innerHTML = `
             <div class="space-y-2">
               <div class="flex items-start justify-between gap-2">
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${
-                  isNexora
-                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
-                    : isStudio
-                    ? 'bg-sky-500/20 text-sky-300 border border-sky-400/40'
-                    : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/25'
-                }">
-                  ${game.category}
-                </span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/25 truncate">${escapeHtml(game.badge || game.category)}</span>
                 <button
                   type="button"
-                  data-fav="${game.id}"
-                  title="${isFav ? 'Remove from favorites' : 'Save to favorites'}"
-                  class="text-base leading-none cursor-pointer transition ${isFav ? 'text-amber-400' : 'text-slate-600 hover:text-amber-300'}"
-                >
-                  ${isFav ? '★' : '☆'}
-                </button>
+                  aria-label="Toggle favorite"
+                  class="fav-btn text-base leading-none transition cursor-pointer ${isFav ? 'text-amber-400' : 'text-slate-600 hover:text-amber-300'}"
+                >${isFav ? '★' : '☆'}</button>
               </div>
-              <h3 class="text-sm font-extrabold text-white leading-snug line-clamp-2">
-                ${game.title}
-              </h3>
-              <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">
-                ${game.desc || 'Instant browser access inside Let\'s Play with Jarvis.'}
-              </p>
+              <h3 class="text-sm font-extrabold text-white leading-snug group-hover:text-cyan-300 transition">${escapeHtml(game.title)}</h3>
+              <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">${escapeHtml(game.desc || '')}</p>
             </div>
-            <div class="space-y-2 pt-2 border-t border-slate-800/80">
-              <div class="flex items-center justify-between text-[11px] text-slate-500">
-                <span class="truncate max-w-[140px]">${hostLabel}</span>
-                <span class="${isNexora ? 'text-emerald-300' : isStudio ? 'text-sky-300' : isSimCover ? 'text-cyan-300' : 'text-emerald-400'} font-medium">${isSimCover ? 'Simulated Cover' : (game.badge || 'Ready')}</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <button
-                  type="button"
-                  data-play="${game.id}"
-                  class="flex-1 px-3 py-2 rounded-xl text-xs font-extrabold ${
-                    isNexora
-                      ? 'bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300'
-                      : isStudio
-                      ? 'bg-sky-400 hover:bg-sky-300'
-                      : 'bg-cyan-500 hover:bg-cyan-400'
-                  } text-slate-950 transition cursor-pointer"
-                >
-                  ${isSimCover ? '⧉ Open Cover' : isStudio ? '🎥 Join Call' : isNexora ? '🕹️ Open Store' : '▶ Launch'}
-                </button>
-                <a
-                  href="${game.url}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
-                  title="Open in new tab"
-                >
-                  ↗
-                </a>
-              </div>
+            <div class="pt-2 border-t border-slate-800/80 flex items-center gap-2">
+              <button
+                type="button"
+                class="launch-btn flex-1 px-3 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${isExternalCover ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950' : 'bg-cyan-500 hover:bg-cyan-400 text-slate-950'}"
+              >${isExternalCover ? '⧉ Open Cover' : '▶ Launch'}</button>
+              <a
+                href="${escapeHtml(game.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
+                title="Open directly in new tab"
+              >↗</a>
             </div>
           `;
-
-          card.querySelector(`[data-fav="${game.id}"]`).addEventListener('click', (e) => {
-            e.stopPropagation();
-            toggleFavorite(game.id);
-          });
-          card.querySelector(`[data-play="${game.id}"]`).addEventListener('click', () => {
-            if (isStudio) {
-              launchLiveStudio('stage');
-            } else {
-              loadGameInStage(game, true, false);
-            }
-          });
+          card.querySelector('.fav-btn').addEventListener('click', () => toggleFavorite(game.id));
+          card.querySelector('.launch-btn').addEventListener('click', () => loadGameIntoStage(game, true));
           gamesGrid.appendChild(card);
         });
       }
 
-      // ============ NEXORA GAMES PURCHASE REQUEST HANDLERS ============
-      const purchaseGameInput = document.getElementById('purchase-game-select');
-      const purchaseBuyerInput = document.getElementById('purchase-buyer-name');
-      const purchaseNotesInput = document.getElementById('purchase-notes');
-
-      document.getElementById('btn-nexora-open-stage').addEventListener('click', () => {
-        const nexoraEntry = INITIAL_GAMES.find((g) => g.id === 'nexora-games-pc-store');
-        loadGameInStage(nexoraEntry, true, false);
-      });
-
-      document.querySelectorAll('.nexora-quick-select').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const gName = btn.getAttribute('data-quick-game');
-          if (gName && purchaseGameInput) {
-            purchaseGameInput.value = gName;
-            purchaseGameInput.focus();
-            showToast(`Selected "${gName}"`);
-          }
-        });
-      });
-
-      function buildNexoraPurchaseMessage() {
-        const item = (purchaseGameInput.value || '').trim() || 'GTA VI — NEXORA GAMES Digital PC Game Store';
-        const buyer = (purchaseBuyerInput.value || '').trim();
-        const notes = (purchaseNotesInput.value || '').trim();
-        let msg = `Hello ${OWNER_NAME}, I would like to purchase a game from "N" NEXORA GAMES / DIGITAL PC GAME STORE (${NEXORA_GAMES_URL}).\n\nGame: ${item}`;
-        if (buyer) msg += `\nBuyer: ${buyer}`;
-        if (notes) msg += `\nNotes: ${notes}`;
-        return msg;
-      }
-
-      document.getElementById('nexora-purchase-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const msg = buildNexoraPurchaseMessage();
-        trackAnalyticsEvent('nexora_purchase_whatsapp', { item: purchaseGameInput.value }, 'Nexora Purchase Request');
-        window.open(`https://wa.me/${OWNER_WHATSAPP_RAW}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-        showToast(`Redirecting to WhatsApp ${OWNER_WHATSAPP_DISPLAY} for purchase request...`);
-      });
-
-      document.getElementById('btn-purchase-email').addEventListener('click', () => {
-        const msg = buildNexoraPurchaseMessage();
-        const subject = `Purchase Request — "N" NEXORA GAMES (${purchaseGameInput.value || 'GTA VI'})`;
-        trackAnalyticsEvent('nexora_purchase_email', { item: purchaseGameInput.value }, 'Nexora Purchase Request');
-        window.location.href = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
-        showToast(`Opening email to ${OWNER_EMAIL} for purchase request...`);
-      });
-
-      // ============ ANALYTICS DASHBOARD CONTROLS ============
-      document.getElementById('btn-test-ga4-event').addEventListener('click', () => {
-        trackAnalyticsEvent('video_call_started', { room: 'TEST-ROOM', source: 'dashboard_button' }, 'J.A.R.V.I.S Live Studio');
-        showToast('Tracked custom event: video_call_started');
-      });
-
-      document.getElementById('btn-export-analytics-json').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(analyticsData, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `jarvis-analytics-${getTodayKey(0)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('Exported analytics snapshot JSON');
-      });
-
-      document.getElementById('btn-reset-analytics-data').addEventListener('click', () => {
-        analyticsData = defaultAnalytics();
-        analyticsData.totalViews = 1;
-        analyticsData.dailyViews[getTodayKey(0)] = 1;
-        safeWriteJson(STORAGE_ANALYTICS, analyticsData);
-        renderAnalyticsDashboard();
-        showToast('Local analytics stats reset');
-      });
-
-      // ============ EVENT BINDINGS ============
-      document.getElementById('btn-header-live-studio').addEventListener('click', () => launchLiveStudio('stage'));
-      document.getElementById('btn-hero-video-call').addEventListener('click', () => launchLiveStudio('stage'));
-      document.getElementById('btn-load-studio-stage').addEventListener('click', () => launchLiveStudio('stage'));
-      document.getElementById('btn-open-studio-tab').addEventListener('click', () => launchLiveStudio('tab'));
-
+      // ============ EVENT WIRING ============
       document.getElementById('btn-toggle-nvidia-app').addEventListener('click', () => toggleNvidiaDrawer());
       document.getElementById('btn-hero-nvidia').addEventListener('click', () => toggleNvidiaDrawer(true));
       document.getElementById('btn-stage-nvidia').addEventListener('click', () => toggleNvidiaDrawer(true));
@@ -5042,78 +4919,75 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
       document.getElementById('toggle-perf-switch').addEventListener('click', () => togglePerfOverlay());
 
       document.getElementById('btn-toggle-custom-header').addEventListener('click', () => toggleCustomHudDrawer());
-      document.getElementById('drawer-open-custom').addEventListener('click', () => {
-        toggleNvidiaDrawer(false);
-        toggleCustomHudDrawer(true);
-      });
+      document.getElementById('drawer-open-custom').addEventListener('click', () => toggleCustomHudDrawer(true));
       document.getElementById('btn-close-custom-hud').addEventListener('click', () => toggleCustomHudDrawer(false));
 
+      document.getElementById('select-hud-pos').addEventListener('change', (e) => applyHudPosition(e.target.value));
+      document.getElementById('select-hud-fontsize').addEventListener('change', (e) => {
+        document.getElementById('perf-metrics-list').style.fontSize = e.target.value + 'px';
+      });
+      document.getElementById('slider-hud-opacity').addEventListener('input', (e) => {
+        const val = e.target.value;
+        document.getElementById('val-hud-opacity').textContent = val + '%';
+        perfOverlay.style.background = `rgba(8, 10, 14, ${(val / 100).toFixed(2)})`;
+      });
+
+      document.querySelectorAll('.accent-swatch').forEach((swatch) => {
+        swatch.addEventListener('click', () => applyAccentColor(swatch.getAttribute('data-accent')));
+      });
+      document.getElementById('picker-accent').addEventListener('input', (e) => applyAccentColor(e.target.value));
+
+      // RTX Feature Tiles
       document.getElementById('tile-instant-replay').addEventListener('click', () => {
         nvState.instantReplay = !nvState.instantReplay;
-        const badge = document.getElementById('badge-replay');
-        badge.textContent = nvState.instantReplay ? 'ON' : 'OFF';
-        badge.className = nvState.instantReplay
-          ? 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300'
-          : 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400';
-        showToast(`Instant Replay ${nvState.instantReplay ? 'Enabled' : 'Paused'}`);
+        const b = document.getElementById('badge-replay');
+        b.textContent = nvState.instantReplay ? 'ON' : 'OFF';
+        b.className = nvState.instantReplay ? 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300' : 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400';
+        showToast(nvState.instantReplay ? 'Instant Replay enabled' : 'Instant Replay paused');
       });
 
       document.getElementById('tile-photo-mode').addEventListener('click', () => {
-        showToast(`📸 Captured telemetry snapshot for ${currentGame ? currentGame.title : 'Stage'}`);
+        showToast(`📸 Captured telemetry snapshot for "${currentGame.title}"`);
       });
 
       document.getElementById('tile-rtx-vibrance').addEventListener('click', () => {
         nvState.rtxVibrance = !nvState.rtxVibrance;
-        const badge = document.getElementById('badge-vibrance');
-        badge.textContent = nvState.rtxVibrance ? 'ON' : 'OFF';
-        badge.className = nvState.rtxVibrance
-          ? 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300'
-          : 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400';
-        applyRtxStageFilters();
-        showToast(`RTX Dynamic Vibrance ${nvState.rtxVibrance ? 'Activated' : 'Disabled'}`);
+        const b = document.getElementById('badge-vibrance');
+        b.textContent = nvState.rtxVibrance ? 'ON' : 'OFF';
+        b.className = nvState.rtxVibrance ? 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300' : 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400';
+        applyRtxVisualFilters();
       });
 
       document.getElementById('tile-rtx-hdr').addEventListener('click', () => {
         nvState.rtxHdr = !nvState.rtxHdr;
-        const badge = document.getElementById('badge-hdr');
-        badge.textContent = nvState.rtxHdr ? 'ON' : 'OFF';
-        badge.className = nvState.rtxHdr
-          ? 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300'
-          : 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400';
-        applyRtxStageFilters();
-        showToast(`RTX HDR ${nvState.rtxHdr ? 'Enabled' : 'Disabled'}`);
+        const b = document.getElementById('badge-hdr');
+        b.textContent = nvState.rtxHdr ? 'ON' : 'OFF';
+        b.className = nvState.rtxHdr ? 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300' : 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400';
+        applyRtxVisualFilters();
       });
 
       document.getElementById('tile-nv-reflex').addEventListener('click', () => {
         nvState.reflexBoost = !nvState.reflexBoost;
-        const badge = document.getElementById('badge-reflex');
-        badge.textContent = nvState.reflexBoost ? 'ON + BOOST' : 'OFF';
-        badge.className = nvState.reflexBoost
-          ? 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300'
-          : 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400';
-        applyRtxStageFilters();
-        updateTelemetryTick();
-        showToast(`NVIDIA Reflex ${nvState.reflexBoost ? 'Boost Active' : 'Disabled'}`);
+        const b = document.getElementById('badge-reflex');
+        b.textContent = nvState.reflexBoost ? 'ON + BOOST' : 'OFF';
+        b.className = nvState.reflexBoost ? 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300' : 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400';
+        applyRtxVisualFilters();
       });
 
+      // GPU Sliders
       document.getElementById('slider-power-limit').addEventListener('input', (e) => {
         nvState.powerLimit = Number(e.target.value);
-        document.getElementById('val-power-limit').textContent = `${nvState.powerLimit}%`;
-        updateTelemetryTick();
+        document.getElementById('val-power-limit').textContent = nvState.powerLimit + '%';
       });
-
       document.getElementById('slider-clock-offset').addEventListener('input', (e) => {
         nvState.clockOffset = Number(e.target.value);
-        document.getElementById('val-clock-offset').textContent = `${nvState.clockOffset >= 0 ? '+' : ''}${nvState.clockOffset} MHz`;
-        updateTelemetryTick();
+        const sign = nvState.clockOffset >= 0 ? '+' : '';
+        document.getElementById('val-clock-offset').textContent = `${sign}${nvState.clockOffset} MHz`;
       });
-
       document.getElementById('slider-fps-cap').addEventListener('input', (e) => {
         nvState.fpsCap = Number(e.target.value);
         document.getElementById('val-fps-cap').textContent = `${nvState.fpsCap} FPS`;
-        updateTelemetryTick();
       });
-
       document.getElementById('btn-reset-tuning').addEventListener('click', () => {
         nvState.powerLimit = 100;
         nvState.clockOffset = 0;
@@ -5124,195 +4998,171 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
         document.getElementById('val-power-limit').textContent = '100%';
         document.getElementById('val-clock-offset').textContent = '+0 MHz';
         document.getElementById('val-fps-cap').textContent = '165 FPS';
-        updateTelemetryTick();
         showToast('GPU tuning reset to defaults');
       });
 
-      document.getElementById('select-hud-pos').addEventListener('change', (e) => setHudPosition(e.target.value));
-      document.getElementById('select-hud-fontsize').addEventListener('change', (e) => {
-        document.getElementById('perf-metrics-list').style.fontSize = `${e.target.value}px`;
-      });
-      document.getElementById('slider-hud-opacity').addEventListener('input', (e) => {
-        const val = Number(e.target.value);
-        document.getElementById('val-hud-opacity').textContent = `${val}%`;
-        perfOverlay.style.background = `rgba(8, 10, 14, ${(val / 100).toFixed(2)})`;
-      });
-
-      document.querySelectorAll('.accent-swatch').forEach((sw) => {
-        sw.addEventListener('click', () => {
-          applyAccentTheme(sw.getAttribute('data-accent'));
-        });
-      });
-      document.getElementById('picker-accent').addEventListener('input', (e) => applyAccentTheme(e.target.value));
-
-      // Simulated Cover Controls
-      document.getElementById('btn-top-left-return').addEventListener('click', returnToJarvisHub);
-      document.getElementById('btn-cover-return-primary').addEventListener('click', returnToJarvisHub);
-      document.getElementById('btn-focus-external').addEventListener('click', () => {
-        if (simulatedTargetGame) {
-          window.open(simulatedTargetGame.url, '_blank', 'noopener,noreferrer');
-        }
-      });
-
-      document.addEventListener('keydown', (e) => {
+      // Keyboard Shortcuts: Alt+Z & Alt+R
+      window.addEventListener('keydown', (e) => {
         if (e.altKey && (e.key === 'z' || e.key === 'Z')) {
           e.preventDefault();
           toggleNvidiaDrawer();
         } else if (e.altKey && (e.key === 'r' || e.key === 'R')) {
           e.preventDefault();
           togglePerfOverlay();
-        } else if (e.key === 'Escape') {
-          if (isSimulatedCoverActive) returnToJarvisHub();
-          else if (nvState.drawerOpen) toggleNvidiaDrawer(false);
-          else if (nvState.customOpen) toggleCustomHudDrawer(false);
         }
       });
 
-      searchInput.addEventListener('input', (e) => {
-        searchQuery = e.target.value;
-        renderGames();
-      });
-
-      document.getElementById('btn-favorites-filter').addEventListener('click', () => {
-        favoritesOnly = !favoritesOnly;
-        renderCategories();
-        renderGames();
-        showToast(favoritesOnly ? 'Showing favorites' : 'Showing all items');
-      });
-
-      document.getElementById('btn-play-featured').addEventListener('click', () => {
-        const featured = INITIAL_GAMES.find((g) => g.id === 'rats-of-the-manor');
-        loadGameInStage(featured, true, false);
-      });
-
-      document.getElementById('btn-random-game').addEventListener('click', () => {
-        const list = allGames();
-        const randomGame = list[Math.floor(Math.random() * list.length)];
-        loadGameInStage(randomGame, true, false);
-      });
-
-      document.getElementById('btn-simulate-stage').addEventListener('click', () => {
-        openExternalInSimulatedCover(currentGame, true);
-      });
-
+      // Stage Controls
       document.getElementById('btn-reload-stage').addEventListener('click', () => {
         stageLoader.classList.remove('hidden');
-        gameIframe.src = currentGame.url;
-        showToast('Reloading stage...');
+        gameIframe.src = gameIframe.src;
       });
-
       document.getElementById('btn-fullscreen-stage').addEventListener('click', () => {
-        if (!document.fullscreenElement) {
-          stageFrameWrapper.requestFullscreen().catch(() => {});
-        } else {
-          document.exitFullscreen().catch(() => {});
+        if (stageFrameWrapper.requestFullscreen) {
+          stageFrameWrapper.requestFullscreen();
         }
       });
-
-      // Developer Contact Copy
-      document.getElementById('btn-copy-contact').addEventListener('click', () => {
-        const info = `${OWNER_NAME} (Founder & Engineer-in-Chief, GlobalInternet.py)\nWhatsApp / MonCash: ${OWNER_WHATSAPP_DISPLAY}\nEmail: ${OWNER_EMAIL}\nLocation: ${OWNER_LOCATION}`;
-        copyTextWithToast(info, 'Developer contact info');
+      document.getElementById('btn-simulate-stage').addEventListener('click', () => {
+        launchSimulatedBackgroundCover(currentGame, true);
+      });
+      document.getElementById('btn-top-left-return').addEventListener('click', closeSimulatedBackgroundCover);
+      document.getElementById('btn-cover-return-primary').addEventListener('click', closeSimulatedBackgroundCover);
+      document.getElementById('btn-focus-external').addEventListener('click', () => {
+        if (simulatedTargetGame) window.open(simulatedTargetGame.url, '_blank', 'noopener,noreferrer');
       });
 
-      // Owner Chat Modal
-      const ownerChatModal = document.getElementById('owner-chat-modal');
-      const openOwnerChatModal = () => ownerChatModal.classList.remove('hidden');
-      const closeOwnerChatModal = () => ownerChatModal.classList.add('hidden');
+      // Hero & Header Quick Buttons
+      document.getElementById('btn-play-featured').addEventListener('click', () => {
+        const g = INITIAL_GAMES.find((x) => x.id === 'rats-of-the-manor');
+        if (g) loadGameIntoStage(g, true);
+      });
+      document.getElementById('btn-random-game').addEventListener('click', () => {
+        const pool = getAllGames();
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        if (pick) loadGameIntoStage(pick, true);
+      });
+      document.getElementById('btn-nexora-open-stage').addEventListener('click', () => {
+        const g = INITIAL_GAMES.find((x) => x.id === 'nexora-games-pc-store');
+        if (g) loadGameIntoStage(g, true);
+      });
+      const openLiveStudioStage = () => {
+        const url = buildStudioUrlWithRoom(studioRoomInput?.value);
+        loadGameIntoStage({
+          id: 'jarvis-live-studio',
+          title: 'J.A.R.V.I.S LIVE STUDIO · Visitor Video Call',
+          category: 'Video Call Studio',
+          url,
+          badge: 'Live Video Calls'
+        }, true);
+      };
+      document.getElementById('btn-header-live-studio').addEventListener('click', openLiveStudioStage);
+      document.getElementById('btn-hero-video-call').addEventListener('click', openLiveStudioStage);
+      document.getElementById('btn-load-studio-stage').addEventListener('click', openLiveStudioStage);
+      document.getElementById('btn-open-studio-tab').addEventListener('click', () => {
+        const url = buildStudioUrlWithRoom(studioRoomInput?.value);
+        trackAnalyticsEvent('video_call_started', { room: studioRoomInput?.value || 'JARVIS-GLOBAL-ROOM' }, 'J.A.R.V.I.S Live Studio');
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
 
-      document.getElementById('btn-open-owner-chat').addEventListener('click', openOwnerChatModal);
-      document.getElementById('btn-section-owner-chat-modal').addEventListener('click', openOwnerChatModal);
-      document.getElementById('close-owner-chat-modal').addEventListener('click', closeOwnerChatModal);
+      // Search & Favorites
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderGrid();
+      });
+      document.getElementById('btn-favorites-filter').addEventListener('click', () => {
+        favoritesOnly = !favoritesOnly;
+        renderCategoryPills();
+        renderGrid();
+        showToast(favoritesOnly ? 'Showing Favorites only' : 'Showing all catalog items');
+      });
 
+      // Nexora Purchase Request Form
+      document.querySelectorAll('.nexora-quick-select').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('purchase-game-select').value = btn.getAttribute('data-quick-game');
+          showToast('Selected title in purchase form');
+        });
+      });
+      document.getElementById('nexora-purchase-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const game = document.getElementById('purchase-game-select').value.trim();
+        const buyer = document.getElementById('purchase-buyer-name').value.trim() || 'Visitor';
+        const notes = document.getElementById('purchase-notes').value.trim();
+        const msg = `Hello ${OWNER_NAME}, I would like to purchase: ${game}\nBuyer: ${buyer}${notes ? `\nNotes: ${notes}` : ''}`;
+        trackAnalyticsEvent('nexora_purchase_whatsapp', { game }, 'Nexora Purchase Request');
+        window.open(`https://wa.me/${OWNER_WHATSAPP_RAW}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+      document.getElementById('btn-purchase-email').addEventListener('click', () => {
+        const game = document.getElementById('purchase-game-select').value.trim();
+        const buyer = document.getElementById('purchase-buyer-name').value.trim() || 'Visitor';
+        const notes = document.getElementById('purchase-notes').value.trim();
+        const subject = `Nexora Games Purchase Request: ${game}`;
+        const body = `Hello ${OWNER_NAME},\n\nI would like to purchase: ${game}\nBuyer: ${buyer}${notes ? `\nNotes: ${notes}` : ''}`;
+        trackAnalyticsEvent('nexora_purchase_email', { game }, 'Nexora Purchase Request');
+        window.location.href = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+
+      // Analytics Buttons
+      document.getElementById('btn-export-analytics-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(analyticsData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `jarvis-analytics-${getTodayKey(0)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Exported analytics JSON');
+      });
+      document.getElementById('btn-reset-analytics-data').addEventListener('click', () => {
+        analyticsData = defaultAnalytics();
+        safeWriteJson(STORAGE_ANALYTICS, analyticsData);
+        renderAnalyticsDashboard();
+        showToast('Local analytics stats reset');
+      });
+      document.getElementById('btn-test-ga4-event').addEventListener('click', () => {
+        trackAnalyticsEvent('video_call_started', { test: true }, 'GA4 Test Event');
+        showToast('Fired test event: video_call_started');
+      });
+
+      // Owner Chat & Modals
+      document.getElementById('btn-open-owner-chat').addEventListener('click', () => ownerChatModal.classList.remove('hidden'));
+      document.getElementById('btn-section-owner-chat-modal').addEventListener('click', () => ownerChatModal.classList.remove('hidden'));
+      document.getElementById('close-owner-chat-modal').addEventListener('click', () => ownerChatModal.classList.add('hidden'));
       document.getElementById('owner-chat-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('chat-visitor-name').value.trim();
-        const bodyMsg = document.getElementById('chat-visitor-message').value.trim();
-        const composed = `Hello ${OWNER_NAME},${name ? ` my name is ${name}.` : ''} ${bodyMsg || 'I would like to chat with you right now from Let\'s Play with Jarvis.'}`;
-        window.open(`https://wa.me/${OWNER_WHATSAPP_RAW}?text=${encodeURIComponent(composed)}`, '_blank', 'noopener,noreferrer');
-        showToast(`Redirecting to WhatsApp ${OWNER_WHATSAPP_DISPLAY}...`);
+        const msg = document.getElementById('chat-visitor-message').value.trim() || `Hello ${OWNER_NAME}, I would like to chat with you right now from Let's Play with Jarvis.`;
+        const full = name ? `${msg}\n\n— ${name}` : msg;
+        window.open(`https://wa.me/${OWNER_WHATSAPP_RAW}?text=${encodeURIComponent(full)}`, '_blank', 'noopener,noreferrer');
       });
-
       document.getElementById('btn-redirect-email-now').addEventListener('click', () => {
         const name = document.getElementById('chat-visitor-name').value.trim();
-        const bodyMsg = document.getElementById('chat-visitor-message').value.trim();
-        const subject = `Chat with ${OWNER_NAME} — Let's Play with Jarvis${name ? ` (from ${name})` : ''}`;
-        const body = `Hello ${OWNER_NAME},\n\n${bodyMsg || 'I would like to chat with you right now.'}`;
-        window.location.href = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        showToast(`Redirecting to Email ${OWNER_EMAIL}...`);
+        const msg = document.getElementById('chat-visitor-message').value.trim() || `Hello ${OWNER_NAME}, I would like to chat with you right now.`;
+        const full = name ? `${msg}\n\n— ${name}` : msg;
+        window.location.href = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent("Chat with Gesner Deslandes — Let's Play with Jarvis")}&body=${encodeURIComponent(full)}`;
       });
 
-      // Donation & Online Service Buy Modal
-      const donationModal = document.getElementById('donation-modal');
-      const donationHeading = document.getElementById('donation-modal-heading');
-      const serviceBanner = document.getElementById('donation-modal-service-banner');
-      const serviceNameEl = document.getElementById('donation-modal-service-name');
-      const serviceRateEl = document.getElementById('donation-modal-service-rate');
-
-      const openDonationModal = () => {
-        selectedServiceForCheckout = null;
-        if (donationHeading) donationHeading.textContent = `Donate to ${OWNER_NAME}`;
-        if (serviceBanner) serviceBanner.classList.add('hidden');
-        donationModal.classList.remove('hidden');
-      };
-
-      const openDonationModalForService = (serviceObj) => {
-        selectedServiceForCheckout = serviceObj;
-        if (donationHeading) donationHeading.textContent = `Buy Online Service · ${serviceObj.title}`;
-        if (serviceBanner && serviceNameEl && serviceRateEl) {
-          serviceNameEl.textContent = serviceObj.title;
-          serviceRateEl.textContent = serviceObj.priceLabel;
-          serviceBanner.classList.remove('hidden');
-        }
-        trackAnalyticsEvent('service_buy_opened', { service_id: serviceObj.id, title: serviceObj.title }, 'Online Services Store');
-        donationModal.classList.remove('hidden');
-      };
-
-      const closeDonationModal = () => donationModal.classList.add('hidden');
-
-      document.getElementById('btn-open-donation').addEventListener('click', openDonationModal);
-      document.getElementById('btn-section-donation-modal').addEventListener('click', openDonationModal);
-      document.getElementById('close-donation-modal').addEventListener('click', closeDonationModal);
-      document.getElementById('close-donation-modal-btn').addEventListener('click', closeDonationModal);
-
+      // Donation & Service Buy Modal
+      document.getElementById('btn-open-donation').addEventListener('click', () => openDonationOrBuyModal(null));
+      document.getElementById('btn-section-donation-modal').addEventListener('click', () => openDonationOrBuyModal(null));
+      document.getElementById('close-donation-modal').addEventListener('click', () => donationModal.classList.add('hidden'));
+      document.getElementById('close-donation-modal-btn').addEventListener('click', () => donationModal.classList.add('hidden'));
+      document.getElementById('btn-copy-full-donation-info').addEventListener('click', copyFullDonationRecipientInfo);
+      document.getElementById('btn-modal-copy-all').addEventListener('click', copyFullDonationRecipientInfo);
       document.getElementById('btn-modal-confirm-whatsapp').addEventListener('click', () => {
-        const srvPart = selectedServiceForCheckout
-          ? `buying the service "${selectedServiceForCheckout.title}" (${selectedServiceForCheckout.priceLabel})`
-          : 'sending a donation / payment';
-        const msg = `Hello ${OWNER_NAME}, I am ${srvPart} via Digicel MonCash / transfer to ${OWNER_WHATSAPP_DISPLAY}. Here are my transfer details / tracking number: `;
-        window.open(`https://wa.me/${OWNER_WHATSAPP_RAW}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        const srvText = selectedServiceForCheckout
+          ? `Hello ${OWNER_NAME}, I am sending payment for: ${selectedServiceForCheckout.title} (${selectedServiceForCheckout.priceLabel}).`
+          : `Hello ${OWNER_NAME}, I just sent a donation/transfer to support Let's Play with Jarvis.`;
+        window.open(`https://wa.me/${OWNER_WHATSAPP_RAW}?text=${encodeURIComponent(srvText)}`, '_blank', 'noopener,noreferrer');
       });
-
-      const fullDonationInfo = `Recipient: ${OWNER_NAME} (Founder & Engineer-in-Chief, GlobalInternet.py)\nLocation: ${OWNER_LOCATION}\nDigicel MonCash / Tracking Number / Contact Info: ${OWNER_WHATSAPP_DISPLAY}\nEmail: ${OWNER_EMAIL}\nOption 1: Prisme Transfer & TapTap Send directly to Digicel MonCash ${OWNER_WHATSAPP_DISPLAY}\nOption 2: Western Union, MoneyGram, Unitransfer — share tracking number to ${OWNER_WHATSAPP_DISPLAY}`;
-
-      document.getElementById('btn-copy-full-donation-info').addEventListener('click', () => {
-        copyTextWithToast(fullDonationInfo, 'all recipient details');
-      });
-      document.getElementById('btn-modal-copy-all').addEventListener('click', () => {
-        copyTextWithToast(fullDonationInfo, 'all recipient details');
-      });
-
       document.querySelectorAll('.donate-service-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const serviceName = btn.getAttribute('data-donate-service');
-          const serviceUrl = btn.getAttribute('data-donate-url');
-          closeDonationModal();
-          openExternalInSimulatedCover(
-            {
-              id: 'donate-' + serviceName.toLowerCase().replace(/\s+/g, '-'),
-              title: `${serviceName} · Payment / Donation Transfer`,
-              category: 'Payment / Donation',
-              url: serviceUrl,
-              badge: 'MonCash / Transfer',
-              desc: `Sending to ${OWNER_NAME} — Digicel MonCash / tracking share number: ${OWNER_WHATSAPP_DISPLAY}.`
-            },
-            true
-          );
+          const url = btn.getAttribute('data-donate-url');
+          if (url) window.open(url, '_blank', 'noopener,noreferrer');
         });
       });
 
       // Custom Link Modal
-      const customModal = document.getElementById('custom-game-modal');
       document.getElementById('btn-add-custom-link').addEventListener('click', () => customModal.classList.remove('hidden'));
       document.getElementById('close-custom-modal').addEventListener('click', () => customModal.classList.add('hidden'));
       document.getElementById('cancel-custom-modal').addEventListener('click', () => customModal.classList.add('hidden'));
@@ -5321,147 +5171,63 @@ Operate strictly as **Jarvis Open Agentic AI Assistant** (the text/conversationa
         const title = document.getElementById('custom-title').value.trim();
         const url = document.getElementById('custom-url').value.trim();
         const category = document.getElementById('custom-category').value;
-        if (!title || !url) return;
-        const newEntry = {
+        const item = {
           id: 'custom-' + Date.now(),
           title,
           url,
           category,
-          badge: 'Custom',
-          desc: 'Custom link saved inside your browser.'
+          badge: 'Custom Link',
+          desc: `Custom link added to Let's Play with Jarvis.`
         };
-        customGames.unshift(newEntry);
-        saveState();
-        updateCounts();
+        customGames.unshift(item);
+        safeWriteJson(STORAGE_CUSTOM, customGames);
         customModal.classList.add('hidden');
-        e.target.reset();
-        loadGameInStage(newEntry, true, false);
+        document.getElementById('custom-game-form').reset();
+        renderGrid();
+        loadGameIntoStage(item, true);
       });
 
-      // GitHub Deploy Modal
-      const githubModal = document.getElementById('github-modal');
+      // GitHub Guide Modal
       document.getElementById('btn-github-guide').addEventListener('click', () => githubModal.classList.remove('hidden'));
       document.getElementById('close-github-modal').addEventListener('click', () => githubModal.classList.add('hidden'));
       document.getElementById('done-github-modal').addEventListener('click', () => githubModal.classList.add('hidden'));
 
-      // ============ GLOBAL WEBSITE LANGUAGE SWITCHER ============
-      const SITE_I18N = {
-        'en-US': {
-          heroTitle: 'Play Games, Speak Hands-Free with <span class="text-cyan-400">Jarvis Humanoid Robot</span> &amp; Buy Services via <span class="text-emerald-400">GlobalInternet.py</span>',
-          robotHeading: 'Jarvis <span class="text-cyan-400">Humanoid Robot</span> Hands-Free Multilingual Studio',
-          storeHeading: 'Buy Online Services from <span class="text-amber-300">Gesner Deslandes &amp; GlobalInternet.py</span>',
-          analyticsHeading: 'Jarvis <span class="text-amber-300">Visitor Analytics</span> Dashboard',
-          agenticHeading: 'Jarvis <span class="text-cyan-400">Open Agentic AI</span> Assistant',
-          studioHeading: 'Make Live Video Calls with Other Visitors in <span class="text-sky-400">J.A.R.V.I.S LIVE STUDIO</span>',
-          agenticPlaceholder: 'Ask Jarvis in any language, share facts/preferences so Jarvis learns, or ask about photos, birthday cards, 30s ads, or Gesner Deslandes\'s CV...',
-          sendBtn: 'Send to Jarvis ➤',
-          buyBtn: '🛒 Buy Service (MonCash / Transfer)'
-        },
-        'fr-FR': {
-          heroTitle: 'Jouez, parlez mains libres avec le <span class="text-cyan-400">robot humanoïde Jarvis</span> et achetez des services via <span class="text-emerald-400">GlobalInternet.py</span>',
-          robotHeading: 'Studio multilingue mains libres <span class="text-cyan-400">Jarvis Robot Humanoïde</span>',
-          storeHeading: 'Acheter des services en ligne auprès de <span class="text-amber-300">Gesner Deslandes &amp; GlobalInternet.py</span>',
-          analyticsHeading: 'Tableau de bord <span class="text-amber-300">Analytics Visiteurs</span> Jarvis',
-          agenticHeading: 'Assistant <span class="text-cyan-400">Jarvis Open Agentic AI</span>',
-          studioHeading: 'Passez des appels vidéo en direct dans <span class="text-sky-400">J.A.R.V.I.S LIVE STUDIO</span>',
-          agenticPlaceholder: 'Posez votre question en français à Jarvis, partagez vos préférences ou demandez des services...',
-          sendBtn: 'Envoyer à Jarvis ➤',
-          buyBtn: '🛒 Acheter ce service (MonCash)'
-        },
-        'es-ES': {
-          heroTitle: 'Juega, habla manos libres con el <span class="text-cyan-400">robot humanoide Jarvis</span> y compra servicios en <span class="text-emerald-400">GlobalInternet.py</span>',
-          robotHeading: 'Estudio multilingüe manos libres <span class="text-cyan-400">Jarvis Robot Humanoide</span>',
-          storeHeading: 'Compra servicios en línea de <span class="text-amber-300">Gesner Deslandes &amp; GlobalInternet.py</span>',
-          analyticsHeading: 'Panel de <span class="text-amber-300">Analíticas de Visitantes</span> Jarvis',
-          agenticHeading: 'Asistente <span class="text-cyan-400">Jarvis Open Agentic AI</span>',
-          studioHeading: 'Haz videollamadas en vivo en <span class="text-sky-400">J.A.R.V.I.S LIVE STUDIO</span>',
-          agenticPlaceholder: 'Pregúntale a Jarvis en español sobre el CV, fotos, tarjetas, anuncios de 30s o servicios...',
-          sendBtn: 'Enviar a Jarvis ➤',
-          buyBtn: '🛒 Comprar servicio (MonCash)'
-        },
-        'pt-BR': {
-          heroTitle: 'Jogue, fale sem usar as mãos com o <span class="text-cyan-400">robô humanoide Jarvis</span> e compre serviços na <span class="text-emerald-400">GlobalInternet.py</span>',
-          robotHeading: 'Estúdio multilíngue sem as mãos <span class="text-cyan-400">Jarvis Robô Humanoide</span>',
-          storeHeading: 'Compre serviços online de <span class="text-amber-300">Gesner Deslandes &amp; GlobalInternet.py</span>',
-          analyticsHeading: 'Painel de <span class="text-amber-300">Análise de Visitantes</span> Jarvis',
-          agenticHeading: 'Assistente <span class="text-cyan-400">Jarvis Open Agentic AI</span>',
-          studioHeading: 'Faça videochamadas ao vivo no <span class="text-sky-400">J.A.R.V.I.S LIVE STUDIO</span>',
-          agenticPlaceholder: 'Pergunte ao Jarvis em português sobre fotos, cartões, anúncios de 30s ou serviços...',
-          sendBtn: 'Enviar ao Jarvis ➤',
-          buyBtn: '🛒 Comprar serviço (MonCash)'
-        },
-        'zh-CN': {
-          heroTitle: '畅玩游戏，与 <span class="text-cyan-400">Jarvis 人形机器人</span> 免提对话，并通过 <span class="text-emerald-400">GlobalInternet.py</span> 购买在线服务',
-          robotHeading: 'Jarvis <span class="text-cyan-400">人形机器人</span> 多语言免提语音工作室',
-          storeHeading: '从 <span class="text-amber-300">Gesner Deslandes &amp; GlobalInternet.py</span> 购买在线服务',
-          analyticsHeading: 'Jarvis <span class="text-amber-300">访客分析</span> 仪表板',
-          agenticHeading: 'Jarvis <span class="text-cyan-400">Open Agentic AI</span> 智能助手',
-          studioHeading: '在 <span class="text-sky-400">J.A.R.V.I.S LIVE STUDIO</span> 进行实时视频通话',
-          agenticPlaceholder: '用中文向 Jarvis 提问关于照片、生日贺图、30秒广告视频或在线服务...',
-          sendBtn: '发送给 Jarvis ➤',
-          buyBtn: '🛒 购买服务 (MonCash)'
-        }
-      };
-
-      const siteLangSelector = document.getElementById('site-language-selector');
-      function applyWebsiteLanguage(langCode) {
-        const dict = SITE_I18N[langCode] || SITE_I18N['en-US'];
-        document.documentElement.lang = (langCode || 'en-US').slice(0, 2);
-        const heroH2 = document.querySelector('main section:first-child h2');
-        if (heroH2) heroH2.innerHTML = dict.heroTitle;
-        const robotH2 = document.querySelector('#jarvis-humanoid-robot h2');
-        if (robotH2) robotH2.innerHTML = dict.robotHeading;
-        const storeH2 = document.querySelector('#online-services-store h2');
-        if (storeH2) storeH2.innerHTML = dict.storeHeading;
-        const analyticsH2 = document.querySelector('#jarvis-analytics-dashboard h2');
-        if (analyticsH2) analyticsH2.innerHTML = dict.analyticsHeading;
-        const agenticH2 = document.querySelector('#jarvis-agentic-chat h2');
-        if (agenticH2) agenticH2.innerHTML = dict.agenticHeading;
-        const studioH2 = document.querySelector('#jarvis-live-studio-banner h2');
-        if (studioH2) studioH2.innerHTML = dict.studioHeading;
-        if (agenticInputEl) agenticInputEl.placeholder = dict.agenticPlaceholder;
-        if (agenticSendBtn) agenticSendBtn.textContent = dict.sendBtn;
-        document.querySelectorAll('.buy-service-btn').forEach((btn) => {
-          btn.textContent = dict.buyBtn;
+      // Copy Buttons
+      document.getElementById('btn-copy-contact').addEventListener('click', () => {
+        copyTextToClipboard(`${OWNER_NAME} | WhatsApp: ${OWNER_WHATSAPP_DISPLAY} | Email: ${OWNER_EMAIL}`, 'Copied owner contact info');
+      });
+      document.querySelectorAll('.copy-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          copyTextToClipboard(btn.getAttribute('data-copy-value'), `Copied ${btn.getAttribute('data-copy-label')}`);
         });
-        if (robotLangSelect && robotLangSelect.value !== langCode) {
-          robotLangSelect.value = langCode;
-          updateVoiceBadgeForLanguage(langCode);
+      });
+
+      // Global Website Language Sync
+      document.getElementById('site-language-selector').addEventListener('change', (e) => {
+        const val = e.target.value;
+        if (robotLangSelect && LANGUAGE_CONFIG[val]) {
+          robotLangSelect.value = val;
+          updateVoiceBadgeForLanguage(val);
         }
-      }
+        showToast(`Language preference set to ${getLangConfig(val).label}`);
+      });
 
-      if (siteLangSelector) {
-        siteLangSelector.addEventListener('change', (e) => {
-          const code = e.target.value;
-          applyWebsiteLanguage(code);
-          const cfg = getLangConfig(code);
-          if (robotSpeechInput && !isMicListening) {
-            robotSpeechInput.value = cfg.sampleText;
-          }
-          showToast(`Website language switched to ${cfg.label}`);
-        });
-      }
-
-      // Initialize Everything
-      initLockedGa4Tag();
-      recordInitialVisit();
+      // ============ BOOTSTRAP ============
+      buildSparklineBars();
+      renderSocialQuickButtons();
       renderOnlineServicesStore();
-      renderSocialQuickBar();
-      updateCounts();
-      renderCategories();
-      renderGames();
-      applyRtxStageFilters();
-      renderSparkline();
-      updateTelemetryTick();
+      renderCategoryPills();
+      saveFavorites();
+      renderGrid();
       initRobotIndexedDb();
       updateVoiceBadgeForLanguage(robotLangSelect ? robotLangSelect.value : 'en-US');
-      applyWebsiteLanguage(siteLangSelector ? siteLangSelector.value : 'en-US');
-      setInterval(updateTelemetryTick, 2000);
+      initLockedGa4Tag();
+      recordInitialVisit();
+      tickNvidiaTelemetry();
+      setInterval(tickNvidiaTelemetry, 1600);
       setInterval(() => {
         const sessionEl = document.getElementById('kpi-session-time');
-        if (sessionEl) {
-          sessionEl.textContent = formatDuration(Date.now() - sessionStartTime);
-        }
+        if (sessionEl) sessionEl.textContent = formatDuration(Date.now() - sessionStartTime);
       }, 1000);
     })();
   </script>
